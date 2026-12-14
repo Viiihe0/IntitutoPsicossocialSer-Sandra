@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP Ser | Instituto Psicossocial Ser - Sandra Dutra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* RESET BÁSICO E VARIÁVEIS (AMARELO CLARO E AZUL) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #2b7a97;     /* Azul principal acolhedor */
+      --primary-hover: #1d586d;
+      --secondary-color: #fcf8e8;   /* Amarelo bem claro suave para fundo */
+      --accent-yellow: #f6e8b1;     /* Amarelo de destaque */
+      --text-color: #333333;
+      --light-text: #666666;
+      --bg-white: #ffffff;
+      --border-radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      background-color: var(--bg-white);
+    }
+
+    body {
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* HEADER & NAV (Logotipo encaixado à direita) */
+    .header {
+      background: var(--bg-white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .btn-nav {
+      background-color: var(--primary-color);
+      color: var(--bg-white) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: var(--border-radius);
+    }
+
+    .btn-nav:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Logotipo no canto superior direito */
+    .logo-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+    }
+
+    .logo-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      line-height: 1.1;
+    }
+
+    .logo-subtitle {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--light-text);
+    }
+
+    .logo-slogan {
+      font-size: 0.62rem;
+      font-style: italic;
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid var(--accent-yellow);
+      background-color: var(--bg-white);
+      flex-shrink: 0;
+    }
+
+    /* BOTÕES GERAIS */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.6rem;
+      border-radius: var(--border-radius);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+      margin-left: 0.5rem;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-color);
+      color: #fff;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background-color: var(--secondary-color);
+      padding: 4rem 0;
+    }
+
+    .hero-container {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    /* LOGOTIPO ACIMA DO BADGE */
+    .hero-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-logo-img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid var(--accent-yellow);
+      background-color: var(--bg-white);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      flex-shrink: 1;
+    }
+
+    .hero-logo-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .hero-logo-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      line-height: 1.1;
+    }
+
+    .hero-logo-subtitle {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--light-text);
+    }
+
+    .hero-logo-slogan {
+      font-size: 0.7rem;
+      font-style: italic;
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-yellow);
+      color: #5c4a00;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .hero-text h1 {
+      font-size: 2.2rem;
+      margin: 1rem 0;
+      color: #1c3b47;
+      line-height: 1.3;
+    }
+
+    .hero-text p {
+      color: var(--light-text);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      object-fit: cover;
+    }
+
+    /* SOBRE */
+    .sobre {
+      padding: 5rem 0;
+    }
+
+    .sobre-container {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .sobre-img img {
+      width: 100%;
+      max-width: 380px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .sobre-content {
+      flex: 1;
+    }
+
+    .sobre-content h2 {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .sobre-content p {
+      margin-bottom: 1rem;
+      color: var(--light-text);
+    }
+
+    .lista-diferenciais {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .lista-diferenciais li {
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* MÉTODO SER */
+    .metodo-ser {
+      background-color: var(--bg-white);
+      padding: 4rem 0 5rem 0;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .metodo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .metodo-card {
+      background: var(--secondary-color);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      border-left: 5px solid var(--primary-color);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .metodo-card h3 {
+      font-size: 1.4rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .metodo-card p {
+      color: var(--light-text);
+      font-size: 0.95rem;
+    }
+
+    /* FRENTES E SERVIÇOS */
+    .servicos {
+      background-color: var(--secondary-color);
+      padding: 5rem 0;
+    }
+
+    .title-center {
+      text-align: center;
+      font-size: 1.8rem;
+      color: var(--primary-color);
+    }
+
+    .subtitle-center {
+      text-align: center;
+      color: var(--light-text);
+      margin-bottom: 3rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-white);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.3rem;
+      color: var(--primary-color);
+    }
+
+    .card .card-subtitle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--light-text);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .card p {
+      color: var(--light-text);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .card-list {
+      list-style: none;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--light-text);
+    }
+
+    .card-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* ARTIGOS / TEXTOS */
+    .artigos {
+      padding: 5rem 0;
+      background-color: var(--bg-white);
+    }
+
+    .artigos-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      border: 1px solid var(--accent-yellow);
+      padding: 0.6rem 1.4rem;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover, .tab-btn.active {
+      background-color: var(--primary-color);
+      color: var(--bg-white);
+    }
+
+    .artigos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .artigo-card {
+      background: var(--bg-white);
+      border-radius: var(--border-radius);
+      border: 1px solid #eee;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .artigo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .artigo-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .artigo-tag {
+      align-self: flex-start;
+      background-color: var(--secondary-color);
+      color: var(--primary-color);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .artigo-title {
+      font-size: 1.15rem;
+      color: #1c3b47;
+      margin-bottom: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .artigo-excerpt {
+      font-size: 0.9rem;
+      color: var(--light-text);
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .artigo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 0.8rem;
+      font-size: 0.8rem;
+      color: var(--light-text);
+    }
+
+    /* GALERIA DE FOTOS */
+    .galeria {
+      padding: 5rem 0;
+      background-color: var(--secondary-color);
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .galeria-item {
+      position: relative;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .galeria-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .galeria-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .galeria-legenda {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+      color: #ffffff;
+      padding: 1.5rem 1rem 0.8rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* FAQ */
+    .faq {
+      background-color: var(--bg-white);
+      padding: 5rem 0;
+    }
+
+    .faq-grid {
+      max-width: 800px;
+      margin: 2rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .faq-item {
+      background: var(--secondary-color);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+    }
+
+    .faq-item h4 {
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-item p {
+      color: var(--light-text);
+      font-size: 0.95rem;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #142830;
+      color: #d1dfdc;
+      padding-top: 3rem;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-col h3, .footer-col h4 {
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col p {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .instagram-link {
+      color: #d1dfdc;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .instagram-link:hover {
+      color: #ffffff;
+    }
+
+    .copyright {
+      border-top: 1px solid #1f3b47;
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      color: #9cb8c2;
+    }
+
+    /* WHATSAPP FLOAT */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: white;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* RESPONSIVIDADE (MOBILE) */
+    @media (max-width: 960px) {
+      .logo-text {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-container, .sobre-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-logo {
+        justify-content: center;
+      }
+
+      .hero-logo-info {
+        text-align: left;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+      }
+
+      .logo-text {
+        display: flex;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO COM LOGOTIPO À DIREITA -->
+  <header class="header">
+    <div class="container nav-container">
+      <!-- Menu de Navegação à esquerda -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sandra</a></li>
+          <li><a href="#metodo">Método SER</a></li>
+          <li><a href="#frentes">Soluções</a></li>
+          <li><a href="#reflexao">Reflexões</a></li>
+          <li><a href="#consultorio">O Consultório</a></li>
+          <li><a href="#contato" class="btn-nav">Agendar</a></li>
+        </ul>
+      </nav>
+
+      <!-- Logotipo no Canto Superior Direito (logotipo.1) -->
+      <a href="#inicio" class="logo-brand">
+        <div class="logo-text">
+          <span class="logo-title">IP Ser</span>
+          <span class="logo-subtitle">Instituto Psicossocial Ser</span>
+          <span class="logo-slogan">Cuidando do ser humano em sua essência</span>
+        </div>
+        <img src="logotipousar.jpeg" alt="Logotipo IP Ser" class="logo-img">
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="hero">
+    <div class="container hero-container">
+      <div class="hero-text">
+        <!-- LOGOTIPO ACIMA DE "ATENDIMENTO PRESENCIAL E ONLINE" -->
+        <div class="hero-logo">
+          <img src="logotipousar.jpeg" alt="Logotipo IP Ser" class="hero-logo-img">
+          <div class="hero-logo-info">
+            <span class="hero-logo-title">IP Ser</span>
+            <span class="hero-logo-subtitle">Instituto Psicossocial Ser</span>
+            <span class="hero-logo-slogan">Cuidando do ser humano em sua essência</span>
+          </div>
+        </div>
+
+        <span class="badge">Atendimento Presencial e Online</span>
+        <h1>Promoção do bem-estar psicoemocional e desenvolvimento humano.</h1>
+        <p>O <strong>IPSer</strong> é um espaço dedicado à saúde psicoemocional, ao desenvolvimento humano e fortalecimento das relações em ambientes corporativos, familiares e pessoais.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/5515998447562?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20consultas%20e%20programas%20do%20IP%20Ser." target="_blank" class="btn btn-primary">Fale conosco</a>
+          <a href="#frentes" class="btn btn-outline">Conheça as soluções</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="sandra00.jpeg" alt="Dra. Sandra Dutra - IP Ser">
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE DRA. SANDRA DUTRA -->
+  <section id="sobre" class="sobre">
+    <div class="container sobre-container">
+      <div class="sobre-img">
+        <img src="sandra2.jpeg" alt="Dra. Sandra Dutra">
+      </div>
+      <div class="sobre-content">
+        <h2>Muito prazer! Sou a Sandra Dutra</h2>
+        <p>Psicóloga clínica e organizacional, fundadora do <strong>IP Ser (Instituto Psicossocial Ser)</strong>. Minha trajetória é dedicada a promover o bem-estar emocional e o desenvolvimento humano tanto na clínica quanto no contexto organizacional.</p>
+        <p>Acredito que o cuidado com a saúde mental deve ser integrado, oferecendo suporte acolhedor a indivíduos, famílias e equipes de trabalho.</p>
+        
+        <ul class="lista-diferenciais">
+         
+          <li>✓ Atendimento ético, sigiloso e fundamentado cientificamente</li>
+          <li>✓ Criadora do Método SER (Sentir, Equilibrar, Realizar)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO SER -->
+  <section id="metodo" class="metodo-ser">
+    <div class="container">
+      <h2 class="title-center">O Método SER</h2>
+      <p class="subtitle-center">Uma abordagem transformadora para a vida pessoal e profissional</p>
+
+      <div class="metodo-grid">
+        <div class="metodo-card">
+          <h3>S — Sentir</h3>
+          <p>Reconhecer emoções, desenvolver consciência emocional profunda e fortalecer as bases do autocuidado e da autoaceitação.</p>
+        </div>
+
+        <div class="metodo-card">
+          <h3>E — Equilibrar</h3>
+          <p>Pensar, refletir e elaborar estratégias pessoais para lidar com desafios, conflitos, transições de vida, estresse contínuo e relações interpessoais.</p>
+        </div>
+
+        <div class="metodo-card">
+          <h3>R — Realizar</h3>
+          <p>Transformar a consciência emocional em atitudes concretas, alinhando propósito, desempenho profissional e qualidade de vida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRENTES DE ATUAÇÃO / SERVIÇOS -->
+  <section id="frentes" class="servicos">
+    <div class="container">
+      <h2 class="title-center">Soluções IP Ser</h2>
+      <p class="subtitle-center">Conheça os nossos programas e modalidades de atendimento</p>
+
+      <div class="cards-grid">
+        <!-- Clínica IP Ser -->
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>Clínica IP Ser</h3>
+          <div class="card-subtitle">Atendimento Psicológico</div>
+          <p>Psicoterapia individual para adultos e adolescentes, focada no manejo de ansiedade, estresse, depressão e autoconhecimento.</p>
+        </div>
+
+        <!-- Programa SER -->
+        <div class="card">
+          <div class="icon">🏢</div>
+          <h3>Programa SER</h3>
+          <div class="card-subtitle">Saúde Mental Corporativa</div>
+          <p>Soluções para empresas que desejam construir ambientes de trabalho emocionalmente saudáveis e equipes conscientes.</p>
+          <ul class="card-list">
+            <li>• Palestras e Rodas de Conversa</li>
+            <li>• Diagnóstico Psicossocial</li>
+            <li>• Comunicação Não Violenta</li>
+            <li>• Gestão das emoções e Liderança</li>
+          </ul>
+        </div>
+
+        <!-- Ser Essencial -->
+        <div class="card">
+          <div class="icon">🌿</div>
+          <h3>Ser Essencial</h3>
+          <div class="card-subtitle">Conteúdo & Reflexão</div>
+          <p>Espaço de difusão de conteúdo sobre autoconhecimento, inteligência emocional e sentido da vida.</p>
+        </div>
+
+        <!-- Academia SER -->
+        <div class="card">
+          <div class="icon">🎓</div>
+          <h3>Método SER</h3>
+          <div class="card-subtitle">Desenvolvimento & Cursos</div>
+          <p>Cursos, palestras, treinamentos e desenvolvimento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE ARTIGOS / TEXTOS DA PSICÓLOGA -->
+  <section id="reflexao" class="artigos">
+    <div class="container">
+      <h2 class="title-center">Ser Essencial: Textos e Reflexões</h2>
+      <p class="subtitle-center">Conteúdos sobre saúde mental, crescimento pessoal e carreira</p>
+
+      <!-- BOTÕES DAS ABAS DE CATEGORIA -->
+      <div class="artigos-tabs">
+        <button class="tab-btn active" onclick="filtrarArtigos('todos')">Todos</button>
+        <button class="tab-btn" onclick="filtrarArtigos('psicoterapia')">Psicoterapia</button>
+        <button class="tab-btn" onclick="filtrarArtigos('desenvolvimento')">Desenvolvimento Humano</button>
+        <button class="tab-btn" onclick="filtrarArtigos('carreira')">Carreira & Empresas</button>
+      </div>
+
+      <!-- GRID DE ARTIGOS -->
+      <div class="artigos-grid">
+        
+        <!-- Artigo 1: Psicoterapia -->
+        <article class="artigo-card" data-category="psicoterapia">
+          <div class="artigo-body">
+            <span class="artigo-tag">Psicoterapia</span>
+            <h3 class="artigo-title">Como reconhecer e acolher os primeiros sinais da ansiedade</h3>
+            <p class="artigo-excerpt">Entenda os sintomas físicos e emocionais do estresse contínuo e aprenda pequenos exercícios de respiração para momentos de crise.</p>
+            <div class="artigo-footer">
+              <span>01 Out 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artigo 2: Desenvolvimento Humano -->
+        <article class="artigo-card" data-category="desenvolvimento">
+          <div class="artigo-body">
+            <span class="artigo-tag">Desenvolvimento Humano</span>
+            <h3 class="artigo-title">A importância de estabelecer limites saudáveis nas relações</h3>
+            <p class="artigo-excerpt">Dizer não sem culpa é um ato de autopreservação. Saiba como a comunicação assertiva fortalece seus relacionamentos.</p>
+            <div class="artigo-footer">
+              <span>25 Set 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artigo 3: Consultoria de Carreiras -->
+        <article class="artigo-card" data-category="carreira">
+          <div class="artigo-body">
+            <span class="artigo-tag">Carreira & Empresas</span>
+            <h3 class="artigo-title">Saúde mental no trabalho e o Programa SER Corporativo</h3>
+            <p class="artigo-excerpt">Como a prevenção do adoecimento emocional transforma a cultura de uma empresa e o desempenho das equipes.</p>
+            <div class="artigo-footer">
+              <span>18 Set 2026</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA DO CONSULTÓRIO -->
+  <section id="consultorio" class="galeria">
+    <div class="container">
+      <h2 class="title-center">O Consultório</h2>
+      <p class="subtitle-center">Um ambiente reservado, confortável e preparado para te receber</p>
+
+      <div class="galeria-grid">
+        <div class="galeria-item">
+          <img src="sofa2.jpeg" alt="Sala de Atendimento">
+          <div class="galeria-legenda">Sala de Atendimento</div>
+        </div>
+
+        <div class="galeria-item">
+          <img src="sofa1.jpeg" alt="Recepção">
+          <div class="galeria-legenda">Recepção Acolhedora</div>
+        </div>
+
+        <div class="galeria-item">
+          <img src="sofa3.jpeg" alt="Espaço de Conforto">
+          <div class="galeria-legenda">Espaço de Conforto</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (DÚVIDAS FREQUENTES) -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <h2 class="title-center">Dúvidas Frequentes</h2>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Como funciona a primeira consulta na Clínica IP Ser?</h4>
+          <p>É um momento de escuta acolhedora para compreender as demandas do paciente, alinhar expectativas e apresentar o plano terapêutico com base no Método SER.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>Como levar o Programa SER para a minha empresa?</h4>
+          <p>Realizamos um diagnóstico psicossocial prévio para identificar as necessidades da sua equipe, desenvolver ações e ferramentas que possibilitem o atendimento psicológico dos seus colaboradores, capacitação e desenvolvimento de habilidades socioemocionais e competencia de liderança, atráve de paletra, roda de convera, treinamentos dentre outros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO / RODAPÉ -->
+  <footer id="contato" class="footer">
+    <div class="container footer-container">
+      <div class="footer-col">
+        <h3>IP Ser</h3>
+        <p>Instituto Psicossocial Ser</p>
+        <p>Sandra Dutra | CRP 06/1547-IS CRP 05/19858</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>📱 WhatsApp: (15) 99844-7562</p>
+        <p>✉️ E-mail: sdpsicologa.contato@gmail.com</p>
+        <a href="https://www.doctoralia.com.br/perfil/sandra-dutra?utm_source=app&utm_medium=copy_link&utm_campaign=doctor_share_profile"
+  target="_blank"
+  rel="noopener noreferrer" 
+  >
+              Ver perfil de Sandra no doctoralia</a>
+        
+              📷 Instagram: 
+          <a href="https://www.instagram.com/institutopsicossocialser?utm_source=qr&stkn=cXNkcHVqcXZoc2hx" class="instagram-link" target="_blank" rel="noopener noreferrer">
+            @institutopsicossocialser
+          </a>
+        </p>
+        <p>📍 Rua Newton Prado, 360. Itararé - SP</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atendimento apenas com horário marcado</h4>
+        <p>Segunda a Sexta: 09h às 18h</p>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2026 IP Ser - Instituto Psicossocial Ser| Sandra Dutra. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+  <a href="https://wa.me/5515998447562?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20consultas%20e%20programas%20do%20IP%20Ser." class="whatsapp-float" target="_blank" aria-label="Contato via WhatsApp">
+    💬
+  </a>
+
+  <!-- SCRIPT PARA FILTRAGEM DOS ARTIGOS -->
+  <script>
+    function filtrarArtigos(categoria) {
+      const cards = document.querySelectorAll('.artigo-card');
+      const btns = document.querySelectorAll('.tab-btn');
+
+      // Atualiza estado do botão ativo
+      btns.forEach(btn => btn.classList.remove('active'));
+      if (event && event.target) {
+        event.target.classList.add('active');
+      }
+
+      // Exibe ou esconde os cards com base na categoria
+      cards.forEach(card => {
+        if (categoria === 'todos' || card.getAttribute('data-category') === categoria) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
